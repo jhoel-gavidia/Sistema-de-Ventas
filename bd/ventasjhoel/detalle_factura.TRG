@@ -1,0 +1,8 @@
+TYPE=TRIGGERS
+triggers='CREATE DEFINER=`` TRIGGER TG_INSERT_HDETALLE_FACTURA\nAFTER INSERT ON DETALLE_FACTURA\nFOR EACH ROW\nBEGIN\n  INSERT INTO HDETALLE_FACTURA\n  VALUES(0,NEW.ID_FACTURA, NEW.ID_PRODUCTO, NEW.PREC_PROD, NEW.CANTIDAD, NEW.IMPORTE, \'I\',\n         CURRENT_USER(), NOW());\nEND'
+sql_modes=1098907648
+definers='@'
+client_cs_names='utf8'
+connection_cl_names='utf8_general_ci'
+db_cl_names='utf8mb4_general_ci'
+created=1766588233260869
